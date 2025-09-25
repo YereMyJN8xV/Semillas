@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PrevCáncer - Prevención del Cáncer Gástrico</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style id="app-style">
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f8fafc;
+    }
+
+    .hero-gradient {
+      background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+    }
+
+    .card-hover:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    }
+
+    .chatbot-container {
+      transition: all 0.3s ease;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .typing-animation::after {
+      content: "...";
+      animation: typingDots 1.5s infinite;
+    }
+
+    @keyframes typingDots {
+      0% { content: "."; }
+      33% { content: ".."; }
+      66% { content: "..."; }
+      100% { content: "."; }
+    }
+
+    .reminder-form label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+
+    .reminder-form input, .reminder-form select {
+      width: 100%;
+      padding: 0.5rem;
+      border-radius: 0.375rem;
+      border: 1px solid #d1d5db;
+      margin-bottom: 1rem;
+    }
+
+    /* Estilos para la animación de carga */
+    .loader {
+      width: 48px;
+      height: 48px;
+      border: 5px solid #FFF;
+      border-bottom-color: #3b82f6;
+      border-radius: 50%;
+      display: inline-block;
+      box-sizing: border-box;
+      animation: rotation 1s linear infinite;
+    }
+
+    @keyframes rotation {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navegación -->
+  <nav class="bg-white shadow-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16">
+        <div class="flex">
+          <div class="flex-shrink-0 flex items-center">
+            <span class="text-blue-600 font-bold text-2xl">PrevCáncer</span>
+          </div>
+          <div class="hidden sm:ml-6 sm:flex sm:space-x-8">
+            <a href="#inicio" class="border-blue-500 text-gray-900 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium" id="nav-inicio">
+              Inicio
+            </a>
+            <a href="#prevencion" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium" id="nav-prevencion">
+              Prevención
+            </a>
+            <a href="#recursos" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium" id="nav-recursos">
+              Recursos
+            </a>
+            <a href="#recordatorios" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium" id="nav-recordatorios">
+              Recordatorios
+            </a>
+            <a href="#historial" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium" id="nav-historial">
+              Historial
+            </a>
+          </div>
+        </div>
+        <div class="-mr-2 flex items-center sm:hidden">
+          <button type="button" class="bg-white inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-blue-500" id="mobile-menu-button" aria-expanded="false">
+            <span class="sr-only">Abrir menú</span>
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menú móvil -->
+    <div class="sm:hidden hidden" id="mobile-menu">
+      <div class="pt-2 pb-3 space-y-1">
+        <a href="#inicio" class="bg-blue-50 border-blue-500 text-blue-700 block pl-3 pr-4 py-2 border-l-4 text-base font-medium mobile-nav-link">Inicio</a>
+        <a href="#prevencion" class="border-transparent text-gray-500 hover:bg-gray-50 hover:border-gray-300 hover:text-gray-700 block pl-3 pr-4 py-2 border-l-4 text-base font-medium mobile-nav-link">Prevención</a>
+        <a href="#recursos" class="border-transparent text-gray-500 hover:bg-gray-50 hover:border-gray-300 hover:text-gray-700 block pl-3 pr-4 py-2 border-l-4 text-base font-medium mobile-nav-link">Recursos</a>
+        <a href="#recordatorios" class="border-transparent text-gray-500 hover:bg-gray-50 hover:border-gray-300 hover:text-gray-700 block pl-3 pr-4 py-2 border-l-4 text-base font-medium mobile-nav-link">Recordatorios</a>
+        <a href="#historial" class="border-transparent text-gray-500 hover:bg-gray-50 hover:border-gray-300 hover:text-gray-700 block pl-3 pr-4 py-2 border-l-4 text-base font-medium mobile-nav-link">Historial</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Contenedor principal -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- Sección de inicio -->
+    <section id="inicio" class="mb-12">
+      <div class="hero-gradient rounded-2xl p-8 sm:p-12 text-white mb-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+          <div>
+            <h1 class="text-3xl sm:text-4xl font-bold mb-4">Prevención del Cáncer Gástrico</h1>
+            <p class="text-lg mb-6">Información actualizada y recursos para la detección temprana y prevención del cáncer gástrico. Conoce los factores de riesgo y cómo mejorar tu salud digestiva.</p>
+            <div class="flex flex-wrap gap-4">
+              <a href="#prevencion" class="bg-white text-blue-700 hover:bg-blue-50 font-medium px-5 py-2.5 rounded-lg transition">Ver información preventiva</a>
+              <button id="open-chat-btn" class="bg-blue-900 hover:bg-blue-800 text-white font-medium px-5 py-2.5 rounded-lg transition"><i class="fas fa-comments mr-2"></i>Consulta al asistente</button>
+            </div>
+          </div>
+          <div class="hidden lg:block">
+            <img src="https://cdn.pixabay.com/photo/2017/01/31/21/23/tablet-2027702_1280.png" alt="Salud digestiva" class="max-h-80 mx-auto">
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl p-6 shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-800 mb-4">¿Qué es el cáncer gástrico?</h2>
+        <p class="text-gray-600 mb-4">El cáncer gástrico, también conocido como cáncer de estómago, es un crecimiento celular maligno que se origina en la mucosa del estómago. Es uno de los tipos de cáncer más comunes a nivel mundial, especialmente en países de América Latina y Asia.</p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+          <div class="bg-blue-50 p-5 rounded-lg">
+            <div class="text-blue-600 text-3xl mb-3">
+              <i class="fas fa-heartbeat"></i>
+            </div>
+            <h3 class="font-semibold text-lg mb-2">Detección temprana</h3>
+            <p class="text-gray-600">La detección temprana es crucial para aumentar las posibilidades de un tratamiento exitoso.</p>
+          </div>
+          
+          <div class="bg-green-50 p-5 rounded-lg">
+            <div class="text-green-600 text-3xl mb-3">
+              <i class="fas fa-apple-alt"></i>
+            </div>
+            <h3 class="font-semibold text-lg mb-2">Alimentación saludable</h3>
+            <p class="text-gray-600">Una dieta balanceada rica en frutas y verduras puede reducir el riesgo.</p>
+          </div>
+          
+          <div class="bg-amber-50 p-5 rounded-lg">
+            <div class="text-amber-600 text-3xl mb-3">
+              <i class="fas fa-user-md"></i>
+            </div>
+            <h3 class="font-semibold text-lg mb-2">Consultas regulares</h3>
+            <p class="text-gray-600">Visitar periódicamente al médico para revisiones es una práctica preventiva importante.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección de prevención -->
+    <section id="prevencion" class="mb-12 hidden">
+      <h2 class="text-2xl font-semibold text-gray-800 mb-6">Prevención del Cáncer Gástrico</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Tarjeta 1: Dieta -->
+        <div class="bg-white rounded-xl overflow-hidden shadow-md transition-transform duration-300 card-hover">
+          <div class="bg-green-100 p-4">
+            <i class="fas fa-utensils text-green-600 text-3xl"></i>
+          </div>
+          <div class="p-6">
+            <h3 class="font-semibold text-xl mb-3">Alimentación Saludable</h3>
+            <ul class="space-y-2 text-gray-600">
+              <li><i class="fas fa-check text-green-500 mr-2"></i> Consume frutas y verduras frescas diariamente</li>
+              <li><i class="fas fa-check text-green-500 mr-2"></i> Evita alimentos ahumados y con alto contenido de sal</li>
+              <li><i class="fas fa-check text-green-500 mr-2"></i> Limita el consumo de carnes procesadas</li>
+              <li><i class="fas fa-check text-green-500 mr-2"></i> Prefiere alimentos ricos en fibra</li>
+              <li><i class="fas fa-check text-green-500 mr-2"></i> Mantén un peso saludable</li>
+            </ul>
+            <a href="javascript:void(0)" class="mt-4 inline-block text-green-600 hover:underline">Más información <i class="fas fa-arrow-right ml-1"></i></a>
+          </div>
+        </div>
+
+        <!-- Tarjeta 2: Hábitos -->
+        <div class="bg-white rounded-xl overflow-hidden shadow-md transition-transform duration-300 card-hover">
+          <div class="bg-blue-100 p-4">
+            <i class="fas fa-walking text-blue-600 text-3xl"></i>
+          </div>
+          <div class="p-6">
+            <h3 class="font-semibold text-xl mb-3">Hábitos de Vida</h3>
+            <ul class="space-y-2 text-gray-600">
+              <li><i class="fas fa-check text-blue-500 mr-2"></i> Realiza actividad física regular</li>
+              <li><i class="fas fa-check text-blue-500 mr-2"></i> Evita el consumo de alcohol</li>
+              <li><i class="fas fa-check text-blue-500 mr-2"></i> No fumes</li>
+              <li><i class="fas fa-check text-blue-500 mr-2"></i> Duerme adecuadamente (7-8 horas)</li>
+              <li><i class="fas fa-check text-blue-500 mr-2"></i> Maneja el estrés con técnicas de relajación</li>
+            </ul>
+            <a href="javascript:void(0)" class="mt-4 inline-block text-blue-600 hover:underline">Más información <i class="fas fa-arrow-right ml-1"></i></a>
+          </div>
+        </div>
+
+        <!-- Tarjeta 3: Factores de riesgo -->
+        <div class="bg-white rounded-xl overflow-hidden shadow-md transition-transform duration-300 card-hover">
+          <div class="bg-red-100 p-4">
+            <i class="fas fa-exclamation-triangle text-red-600 text-3xl"></i>
+          </div>
+          <div class="p-6">
+            <h3 class="font-semibold text-xl mb-3">Factores de Riesgo</h3>
+            <ul class="space-y-2 text-gray-600">
+              <li><i class="fas fa-exclamation text-red-500 mr-2"></i> Infección por Helicobacter pylori</li>
+              <li><i class="fas fa-exclamation text-red-500 mr-2"></i> Historia familiar de cáncer gástrico</li>
+              <li><i class="fas fa-exclamation text-red-500 mr-2"></i> Edad avanzada (mayores de 50 años)</li>
+              <li><i class="fas fa-exclamation text-red-500 mr-2"></i> Gastritis crónica</li>
+              <li><i class="fas fa-exclamation text-red-500 mr-2"></i> Anemia perniciosa</li>
+            </ul>
+            <a href="javascript:void(0)" class="mt-4 inline-block text-red-600 hover:underline">Más información <i class="fas fa-arrow-right ml-1"></i></a>
+          </div>
+        </div>
+
+        <!-- Tarjeta 4: Señales de advertencia -->
+        <div class="bg-white rounded-xl overflow-hidden shadow-md transition-transform duration-300 card-hover">
+          <div class="bg-amber-100 p-4">
+            <i class="fas fa-bell text-amber-600 text-3xl"></i>
+          </div>
+          <div class="p-6">
+            <h3 class="font-semibold text-xl mb-3">Señales de Advertencia</h3>
+            <ul class="space-y-2 text-gray-600">
+              <li><i class="fas fa-exclamation-circle text-amber-500 mr-2"></i> Dolor o malestar abdominal persistente</li>
+              <li><i class="fas fa-exclamation-circle text-amber-500 mr-2"></i> Sensación de llenura rápida al comer</li>
+              <li><i class="fas fa-exclamation-circle text-amber-500 mr-2"></i> Pérdida de peso inexplicable</li>
+              <li><i class="fas fa-exclamation-circle text-amber-500 mr-2"></i> Náuseas o vómitos frecuentes</li>
+              <li><i class="fas fa-exclamation-circle text-amber-500 mr-2"></i> Dificultad para tragar</li>
+            </ul>
+            <a href="javascript:void(0)" class="mt-4 inline-block text-amber-600 hover:underline">Más información <i class="fas fa-arrow-right ml-1"></i></a>
+          </div>
+        </div>
+
+        <!-- Tarjeta 5: Exámenes Preventivos -->
+        <div class="bg-white rounded-xl overflow-hidden shadow-md transition-transform duration-300 card-hover">
+          <div class="bg-purple-100 p-4">
+            <i class="fas fa-stethoscope text-purple-600 text-3xl"></i>
+          </div>
+          <div class="p-6">
+            <h3 class="font-semibold text-xl mb-3">Exámenes Preventivos</h3>
+            <ul class="space-y-2 text-gray-600">
+              <li><i class="fas fa-check-circle text-purple-500 mr-2"></i> Endoscopia digestiva alta</li>
+              <li><i class="fas fa-check-circle text-purple-500 mr-2"></i> Prueba para detectar H. pylori</li>
+              <li><i class="fas fa-check-circle text-purple-500 mr-2"></i> Análisis de sangre</li>
+              <li><i class="fas fa-check-circle text-purple-500 mr-2"></i> Examen físico regular</li>
+              <li><i class="fas fa-check-circle text-purple-500 mr-2"></i> Evaluación de síntomas persistentes</li>
+            </ul>
+            <a href="javascript:void(0)" class="mt-4 inline-block text-purple-600 hover:underline">Más información <i class="fas fa-arrow-right ml-1"></i></a>
+          </div>
+        </div>
+
+        <!-- Tarjeta 6: Tratamiento de H. pylori -->
+        <div class="bg-white rounded-xl overflow-hidden shadow-md transition-transform duration-300 card-hover">
+          <div class="bg-cyan-100 p-4">
+            <i class="fas fa-pills text-cyan-600 text-3xl"></i>
+          </div>
+          <div class="p-6">
+            <h3 class="font-semibold text-xl mb-3">Tratamiento de H. pylori</h3>
+            <ul class="space-y-2 text-gray-600">
+              <li><i class="fas fa-medkit text-cyan-500 mr-2"></i> Terapia antibiótica combinada</li>
+              <li><i class="fas fa-medkit text-cyan-500 mr-2"></i> Inhibidores de la bomba de protones</li>
+              <li><i class="fas fa-medkit text-cyan-500 mr-2"></i> Seguimiento post-tratamiento</li>
+              <li><i class="fas fa-medkit text-cyan-500 mr-2"></i> Prueba de aliento para confirmar erradicación</li>
+              <li><i class="fas fa-medkit text-cyan-500 mr-2"></i> Consulta con especialista en gastroenterología</li>
+            </ul>
+            <a href="javascript:void(0)" class="mt-4 inline-block text-cyan-600 hover:underline">Más información <i class="fas fa-arrow-right ml-1"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección de recursos -->
+    <section id="recursos" class="mb-12 hidden">
+      <div class="flex justify-between items-center mb-6">
+        <h2 class="text-2xl font-semibold text-gray-800">Recursos Informativos</h2>
+        <button id="refresh-resources" class="bg-blue-100 text-blue-700 hover:bg-blue-200 font-medium rounded-full px-4 py-2 flex items-center">
+          <i class="fas fa-sync-alt mr-2"></i> Actualizar
+        </button>
+      </div>
+
+      <div class="bg-white rounded-xl p-6 shadow-md mb-6">
+        <p class="text-gray-600 mb-4">Aquí encontrarás información actualizada de fuentes confiables sobre la prevención y el tratamiento del cáncer gástrico.</p>
+      </div>
+      
+      <div id="resources-container" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Los recursos se cargarán dinámicamente aquí -->
+        <div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-blue-500">
+          <div class="flex justify-between items-start mb-4">
+            <h3 class="font-semibold text-lg">Factores de riesgo del cáncer gástrico</h3>
+            <span class="bg-blue-100 text-blue-800 text-xs font-semibold px-2.5 py-0.5 rounded">OMS</span>
+          </div>
+          <p class="text-gray-600 mb-4">Este artículo explora los principales factores de riesgo asociados con el desarrollo del cáncer gástrico, incluyendo factores genéticos, ambientales y de estilo de vida.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-sm text-gray-500">Fecha: 15/04/2025</span>
+            <a href="javascript:void(0)" class="text-blue-600 hover:underline">Leer más <i class="fas fa-external-link-alt ml-1"></i></a>
+          </div>
+        </div>
+        
+        <div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-green-500">
+          <div class="flex justify-between items-start mb-4">
+            <h3 class="font-semibold text-lg">Avances en el diagnóstico temprano</h3>
+            <span class="bg-green-100 text-green-800 text-xs font-semibold px-2.5 py-0.5 rounded">Instituto Nacional del Cáncer</span>
+          </div>
+          <p class="text-gray-600 mb-4">Nuevas técnicas y métodos para la detección temprana del cáncer gástrico que están mejorando las tasas de supervivencia y las opciones de tratamiento.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-sm text-gray-500">Fecha: 03/03/2025</span>
+            <a href="javascript:void(0)" class="text-blue-600 hover:underline">Leer más <i class="fas fa-external-link-alt ml-1"></i></a>
+          </div>
+        </div>
+        
+        <div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-red-500">
+          <div class="flex justify-between items-start mb-4">
+            <h3 class="font-semibold text-lg">Dieta mediterránea y prevención del cáncer</h3>
+            <span class="bg-red-100 text-red-800 text-xs font-semibold px-2.5 py-0.5 rounded">Sociedad Americana del Cáncer</span>
+          </div>
+          <p class="text-gray-600 mb-4">Investigación reciente sobre cómo la dieta mediterránea puede contribuir a reducir el riesgo de desarrollar varios tipos de cáncer, incluido el gástrico.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-sm text-gray-500">Fecha: 22/02/2025</span>
+            <a href="javascript:void(0)" class="text-blue-600 hover:underline">Leer más <i class="fas fa-external-link-alt ml-1"></i></a>
+          </div>
+        </div>
+        
+        <div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-purple-500">
+          <div class="flex justify-between items-start mb-4">
+            <h3 class="font-semibold text-lg">Relación entre H. pylori y cáncer gástrico</h3>
+            <span class="bg-purple-100 text-purple-800 text-xs font-semibold px-2.5 py-0.5 rounded">Revista Médica Internacional</span>
+          </div>
+          <p class="text-gray-600 mb-4">Un estudio detallado sobre la relación causal entre la infección por Helicobacter pylori y el desarrollo del cáncer gástrico.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-sm text-gray-500">Fecha: 10/01/2025</span>
+            <a href="javascript:void(0)" class="text-blue-600 hover:underline">Leer más <i class="fas fa-external-link-alt ml-1"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección de recordatorios -->
+    <section id="recordatorios" class="mb-12 hidden">
+      <h2 class="text-2xl font-semibold text-gray-800 mb-6">Mis Recordatorios</h2>
+      
+      <div class="bg-white rounded-xl p-6 shadow-md mb-8">
+        <h3 class="text-xl font-medium text-gray-800 mb-4">Configurar un Nuevo Recordatorio</h3>
+        
+        <form id="reminder-form" class="reminder-form">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label for="reminder-title">Título del recordatorio</label>
+              <input type="text" id="reminder-title" name="title" placeholder="Ej: Cita con gastroenterólogo" required>
+              
+              <label for="reminder-date">Fecha</label>
+              <input type="date" id="reminder-date" name="date" required>
+              
+              <label for="reminder-time">Hora</label>
+              <input type="time" id="reminder-time" name="time" required>
+            </div>
+            
+            <div>
+              <label for="reminder-type">Tipo de recordatorio</label>
+              <select id="reminder-type" name="type" required>
+                <option value="">Selecciona un tipo</option>
+                <option value="appointment">Cita médica</option>
+                <option value="medication">Medicación</option>
+                <option value="test">Examen médico</option>
+                <option value="other">Otro</option>
+              </select>
+              
+              <label for="reminder-method">Método de notificación</label>
+              <select id="reminder-method" name="method" required>
+                <option value="">Selecciona un método</option>
+                <option value="email">Correo electrónico</option>
+                <option value="sms">SMS</option>
+                <option value="app">Notificación en la app</option>
+              </select>
+              
+              <label for="reminder-notes">Notas adicionales</label>
+              <textarea id="reminder-notes" name="notes" rows="3" class="w-full p-2 border border-gray-300 rounded-lg" placeholder="Información adicional..."></textarea>
+            </div>
+          </div>
+          
+          <div class="mt-6 flex justify-end">
+            <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg px-5 py-2.5">
+              <i class="fas fa-calendar-plus mr-2"></i>Guardar recordatorio
+            </button>
+          </div>
+        </form>
+      </div>
+      
+      <div class="bg-white rounded-xl p-6 shadow-md">
+        <h3 class="text-xl font-medium text-gray-800 mb-4">Mis Recordatorios Activos</h3>
+        
+        <div id="reminders-list" class="space-y-4">
+          <!-- Los recordatorios se cargarán dinámicamente aquí -->
+          <div class="reminder-empty-state text-center py-8">
+            <i class="fas fa-calendar text-gray-400 text-4xl mb-3"></i>
+            <p class="text-gray-500">No tienes recordatorios configurados</p>
+            <p class="text-gray-400 text-sm mt-2">Crea uno nuevo usando el formulario de arriba</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección de historial -->
+    <section id="historial" class="mb-12 hidden">
+      <h2 class="text-2xl font-semibold text-gray-800 mb-6">Mi Historial</h2>
+      
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-xl p-6 shadow-md">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-xl font-medium text-gray-800">Consultas al Asistente</h3>
+            <button id="clear-chat-history" class="text-red-600 hover:text-red-800">
+              <i class="fas fa-trash-alt mr-1"></i> Limpiar
+            </button>
+          </div>
+          
+          <div id="chat-history" class="space-y-4 max-h-96 overflow-y-auto">
+            <!-- El historial de chat se cargará dinámicamente aquí -->
+            <div class="text-center py-8">
+              <i class="fas fa-comments text-gray-400 text-4xl mb-3"></i>
+              <p class="text-gray-500">No hay consultas anteriores</p>
+              <p class="text-gray-400 text-sm mt-2">Las conversaciones con el asistente aparecerán aquí</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="bg-white rounded-xl p-6 shadow-md">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-xl font-medium text-gray-800">Resúmenes Generados</h3>
+            <button id="clear-summary-history" class="text-red-600 hover:text-red-800">
+              <i class="fas fa-trash-alt mr-1"></i> Limpiar
+            </button>
+          </div>
+          
+          <div id="summary-history" class="space-y-4 max-h-96 overflow-y-auto">
+            <!-- El historial de resúmenes se cargará dinámicamente aquí -->
+            <div class="text-center py-8">
+              <i class="fas fa-file-alt text-gray-400 text-4xl mb-3"></i>
+              <p class="text-gray-500">No hay resúmenes anteriores</p>
+              <p class="text-gray-400 text-sm mt-2">Los resúmenes de artículos aparecerán aquí</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Chatbot -->
+  <div id="chatbot" class="fixed bottom-8 right-8 z-50">
+    <!-- Botón del chatbot -->
+    <button id="chatbot-toggle" class="bg-blue-600 hover:bg-blue-700 w-16 h-16 rounded-full flex items-center justify-center shadow-lg">
+      <i class="fas fa-comments text-white text-2xl"></i>
+    </button>
+    
+    <!-- Ventana del chatbot -->
+    <div id="chatbot-window" class="chatbot-container hidden bg-white rounded-xl shadow-xl w-full sm:w-96 h-[500px] max-h-[80vh] absolute bottom-20 right-0">
+      <div class="flex items-center justify-between bg-blue-600 text-white p-4 rounded-t-xl">
+        <div class="flex items-center">
+          <div class="bg-white rounded-full w-10 h-10 flex items-center justify-center mr-3">
+            <i class="fas fa-robot text-blue-600 text-xl"></i>
+          </div>
+          <div>
+            <h3 class="font-medium">Asistente de Prevención</h3>
+            <p class="text-xs text-blue-100">Consulta rápida sobre cáncer gástrico</p>
+          </div>
+        </div>
+        <button id="close-chat" class="text-white hover:text-blue-200">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      
+      <div id="chat-messages" class="p-4 overflow-y-auto h-[370px]">
+        <!-- Los mensajes se cargarán dinámicamente aquí -->
+        <div class="flex items-start mb-4">
+          <div class="bg-blue-100 rounded-lg p-3 max-w-[80%]">
+            <p class="text-gray-800">Hola, soy tu asistente virtual especializado en prevención del cáncer gástrico. ¿En qué puedo ayudarte hoy?</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="border-t p-4">
+        <form id="chat-form" class="flex items-center">
+          <input type="text" id="chat-input" placeholder="Escribe tu pregunta aquí..." class="flex-grow border rounded-l-lg p-3 focus:outline-none focus:border-blue-500">
+          <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white rounded-r-lg p-3">
+            <i class="fas fa-paper-plane"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-gray-800 text-white mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div>
+          <h3 class="text-xl font-semibold mb-4">PrevCáncer</h3>
+          <p class="text-gray-400">Plataforma educativa para la prevención del cáncer gástrico mediante información actualizada y herramientas de seguimiento.</p>
+        </div>
+        
+        <div>
+          <h3 class="text-lg font-medium mb-4">Enlaces útiles</h3>
+          <ul class="space-y-2">
+            <li><a href="javascript:void(0)" class="text-gray-400 hover:text-white">Organización Mundial de la Salud</a></li>
+            <li><a href="javascript:void(0)" class="text-gray-400 hover:text-white">Instituto Nacional del Cáncer</a></li>
+            <li><a href="javascript:void(0)" class="text-gray-400 hover:text-white">Asociación Contra el Cáncer</a></li>
+            <li><a href="javascript:void(0)" class="text-gray-400 hover:text-white">Líneas de ayuda</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h3 class="text-lg font-medium mb-4">Contacto</h3>
+          <ul class="space-y-2 text-gray-400">
+            <li><i class="fas fa-envelope mr-2"></i> info@prevcancer.org</li>
+            <li><i class="fas fa-phone mr-2"></i> +51 925 189 007</li>
+            <li><i class="fas fa-map-marker-alt mr-2"></i> Ub. SABP Hz</li>
+          </ul>
+          <div class="mt-4 flex space-x-4">
+            <a href="javascript:void(0)" class="text-gray-400 hover:text-white"><i class="fab fa-facebook-f"></i></a>
+            <a href="javascript:void(0)" class="text-gray-400 hover:text-white"><i class="fab fa-twitter"></i></a>
+            <a href="javascript:void(0)" class="text-gray-400 hover:text-white"><i class="fab fa-instagram"></i></a>
+            <a href="javascript:void(0)" class="text-gray-400 hover:text-white"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="mt-8 pt-8 border-t border-gray-700 text-center">
+        <p class="text-gray-400">© 2025 PrevCáncer. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script id="app-script">
+    document.addEventListener('DOMContentLoaded', function() {
+      // Referencias a elementos DOM
+      const mobileMenuButton = document.getElementById('mobile-menu-button');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const sections = {
+        inicio: document.getElementById('inicio'),
+        prevencion: document.getElementById('prevencion'),
+        recursos: document.getElementById('recursos'),
+        recordatorios: document.getElementById('recordatorios'),
+        historial: document.getElementById('historial')
+      };
+      const navLinks = document.querySelectorAll('nav a');
+      const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+      const chatbotToggle = document.getElementById('chatbot-toggle');
+      const chatbotWindow = document.getElementById('chatbot-window');
+      const closeChat = document.getElementById('close-chat');
+      const openChatBtn = document.getElementById('open-chat-btn');
+      const chatForm = document.getElementById('chat-form');
+      const chatInput = document.getElementById('chat-input');
+      const chatMessages = document.getElementById('chat-messages');
+      const reminderForm = document.getElementById('reminder-form');
+      const remindersList = document.getElementById('reminders-list');
+      const clearChatHistory = document.getElementById('clear-chat-history');
+      const clearSummaryHistory = document.getElementById('clear-summary-history');
+      const refreshResourcesBtn = document.getElementById('refresh-resources');
+
+      // Estado inicial - mostrar la sección de inicio
+      showSection('inicio');
+
+      // Inicializar el LocalStorage si no existe
+      if (!localStorage.getItem('reminders')) {
+        localStorage.setItem('reminders', JSON.stringify([]));
+      }
+      if (!localStorage.getItem('chatHistory')) {
+        localStorage.setItem('chatHistory', JSON.stringify([]));
+      }
+      if (!localStorage.getItem('summaryHistory')) {
+        localStorage.setItem('summaryHistory', JSON.stringify([]));
+      }
+
+      // Función para mostrar una sección específica
+      function showSection(sectionId) {
+        // Ocultar todas las secciones
+        Object.values(sections).forEach(section => {
+          if (section) section.classList.add('hidden');
+        });
+        
+        // Mostrar la sección seleccionada
+        if (sections[sectionId]) {
+          sections[sectionId].classList.remove('hidden');
+        }
+        
+        // Actualizar los enlaces de navegación
+        navLinks.forEach(link => {
+          if (link.getAttribute('href') === `#${sectionId}`) {
+            link.classList.add('border-blue-500', 'text-gray-900');
+            link.classList.remove('border-transparent', 'text-gray-500', 'hover:border-gray-300', 'hover:text-gray-700');
+          } else {
+            link.classList.remove('border-blue-500', 'text-gray-900');
+            link.classList.add('border-transparent', 'text-gray-500', 'hover:border-gray-300', 'hover:text-gray-700');
+          }
+        });
+        
+        // Cerrar el menú móvil si está abierto
+        mobileMenu.classList.add('hidden');
+      }
+
+      // Eventos para el menú móvil
+      mobileMenuButton.addEventListener('click', function() {
+        mobileMenu.classList.toggle('hidden');
+      });
+
+      // Eventos para los enlaces de navegación
+      navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          const sectionId = this.getAttribute('href').substring(1);
+          showSection(sectionId);
+        });
+      });
+
+      // Eventos para los enlaces de navegación móvil
+      mobileNavLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          const sectionId = this.getAttribute('href').substring(1);
+          showSection(sectionId);
+          mobileMenu.classList.add('hidden');
+        });
+      });
+
+      // Eventos para el chatbot
+      chatbotToggle.addEventListener('click', function() {
+        chatbotWindow.classList.toggle('hidden');
+      });
+
+      closeChat.addEventListener('click', function() {
+        chatbotWindow.classList.add('hidden');
+      });
+
+      openChatBtn.addEventListener('click', function() {
+        chatbotWindow.classList.remove('hidden');
+        chatInput.focus();
+      });
+
+      // Función para añadir mensajes al chat
+      function addChatMessage(message, isUser = false) {
+        const messageDiv = document.createElement('div');
+        messageDiv.className = 'flex items-start mb-4 ' + (isUser ? 'justify-end' : '');
+        
+        const messageContent = document.createElement('div');
+        messageContent.className = isUser 
+          ? 'bg-blue-600 text-white rounded-lg p-3 max-w-[80%]'
+          : 'bg-blue-100 rounded-lg p-3 max-w-[80%]';
+        
+        const messageText = document.createElement('p');
+        messageText.className = isUser ? 'text-white' : 'text-gray-800';
+        messageText.textContent = message;
+        
+        messageContent.appendChild(messageText);
+        messageDiv.appendChild(messageContent);
+        chatMessages.appendChild(messageDiv);
+        
+        // Hacer scroll hasta el último mensaje
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+        
+        // Guardar en el historial de chat si no es un mensaje de "escribiendo..."
+        if (!messageContent.classList.contains('typing-animation')) {
+          const chatHistory = JSON.parse(localStorage.getItem('chatHistory')) || [];
+          chatHistory.push({
+            message: message,
+            isUser: isUser,
+            timestamp: new Date().toISOString()
+          });
+          localStorage.setItem('chatHistory', JSON.stringify(chatHistory));
+        }
+      }
+
+      // Manejar envío de mensajes en el chat
+      chatForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const message = chatInput.value.trim();
+        if (message) {
+          // Agregar mensaje del usuario
+          addChatMessage(message, true);
+          chatInput.value = '';
+          
+          // Mostrar indicador de "escribiendo..."
+          const typingDiv = document.createElement('div');
+          typingDiv.className = 'flex items-start mb-4';
+          
+          const typingContent = document.createElement('div');
+          typingContent.className = 'bg-blue-100 rounded-lg p-3';
+          
+          const typingText = document.createElement('p');
+          typingText.className = 'text-gray-800 typing-animation';
+          typingText.textContent = 'Escribiendo';
+          
+          typingContent.appendChild(typingText);
+          typingDiv.appendChild(typingContent);
+          chatMessages.appendChild(typingDiv);
+          
+          chatMessages.scrollTop = chatMessages.scrollHeight;
+          
+          // Simular respuesta del bot después de un breve delay
+          setTimeout(() => {
+            // Remover indicador de escritura
+            chatMessages.removeChild(typingDiv);
+            
+            // API simulada para el chatbot
+            let botResponse = '';
+            
+            if (message.toLowerCase().includes('síntoma')) {
+              botResponse = 'Los síntomas comunes del cáncer gástrico incluyen dolor abdominal, pérdida de peso, náuseas, vómitos, sensación de llenura y fatiga. Si presentas estos síntomas de manera persistente, debes consultar con un médico.';
+            } else if (message.toLowerCase().includes('prevención') || message.toLowerCase().includes('prevenir')) {
+              botResponse = 'Para prevenir el cáncer gástrico: consume una dieta rica en frutas y verduras, reduce el consumo de alimentos ahumados y procesados, evita el tabaco, limita el consumo de alcohol, y realiza chequeos médicos regulares, especialmente si hay antecedentes familiares.';
+            } else if (message.toLowerCase().includes('factor') && message.toLowerCase().includes('riesgo')) {
+              botResponse = 'Los principales factores de riesgo incluyen: infección por Helicobacter pylori, edad avanzada, antecedentes familiares, dieta alta en sal y alimentos procesados, tabaquismo, obesidad y ciertas condiciones médicas como gastritis crónica.';
+            } else if (message.toLowerCase().includes('helicobacter') || message.toLowerCase().includes('pylori')) {
+              botResponse = 'Helicobacter pylori es una bacteria que puede infectar el estómago y está fuertemente asociada con el desarrollo de úlceras gástricas y cáncer de estómago. Se puede detectar mediante análisis de sangre, pruebas de aliento o durante una endoscopia.';
+            } else if (message.toLowerCase().includes('tratamiento') || message.toLowerCase().includes('tratar')) {
+              botResponse = 'El tratamiento del cáncer gástrico depende de la etapa y puede incluir cirugía, quimioterapia, radioterapia, terapia dirigida o una combinación de estas. El diagnóstico temprano es crucial para mejorar las posibilidades de éxito del tratamiento.';
+            } else if (message.toLowerCase().includes('dieta') || message.toLowerCase().includes('alimentación')) {
+              botResponse = 'Una dieta saludable para prevenir el cáncer gástrico incluye abundantes frutas y verduras frescas, alimentos ricos en fibra, baja en sal y carnes procesadas. Se recomienda consumir pescado, aves, legumbres y limitar las carnes rojas y alimentos ahumados.';
+            } else if (message.toLowerCase().includes('examen') || message.toLowerCase().includes('prueba')) {
+              botResponse = 'Los principales exámenes para detectar el cáncer gástrico incluyen la endoscopia digestiva alta con biopsia, pruebas de imagen como tomografías y análisis para detectar H. pylori. Es importante realizarlos periódicamente si perteneces a grupos de riesgo.';
+            } else {
+              botResponse = 'Gracias por tu consulta. Soy un asistente especializado en cáncer gástrico. Puedes preguntarme sobre síntomas, prevención, factores de riesgo, tratamientos y recomendaciones dietéticas relacionadas con esta enfermedad.';
+            }
+            
+            // Agregar respuesta del bot
+            addChatMessage(botResponse);
+          }, 1500);
+        }
+      });
+
+      // Manejar el formulario de recordatorios
+      reminderForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Obtener los valores del formulario
+        const title = document.getElementById('reminder-title').value;
+        const date = document.getElementById('reminder-date').value;
+        const time = document.getElementById('reminder-time').value;
+        const type = document.getElementById('reminder-type').value;
+        const method = document.getElementById('reminder-method').value;
+        const notes = document.getElementById('reminder-notes').value;
+        
+        // Crear objeto de recordatorio
+        const reminder = {
+          id: Date.now(),
+          title: title,
+          date: date,
+          time: time,
+          type: type,
+          method: method,
+          notes: notes,
+          created: new Date().toISOString()
+        };
+        
+        // Guardar en LocalStorage
+        const reminders = JSON.parse(localStorage.getItem('reminders')) || [];
+        reminders.push(reminder);
+        localStorage.setItem('reminders', JSON.stringify(reminders));
+        
+        // Actualizar UI
+        displayReminders();
+        
+        // Limpiar el formulario
+        reminderForm.reset();
+        
+        // Mostrar mensaje de confirmación
+        alert('Recordatorio guardado con éxito');
+      });
+
+      // Función para mostrar recordatorios
+      function displayReminders() {
+        const reminders = JSON.parse(localStorage.getItem('reminders')) || [];
+        remindersList.innerHTML = '';
+        
+        if (reminders.length === 0) {
+          const emptyState = document.createElement('div');
+          emptyState.className = 'text-center py-8';
+          emptyState.innerHTML = `
+            <i class="fas fa-calendar text-gray-400 text-4xl mb-3"></i>
+            <p class="text-gray-500">No tienes recordatorios configurados</p>
+            <p class="text-gray-400 text-sm mt-2">Crea uno nuevo usando el formulario de arriba</p>
+          `;
+          remindersList.appendChild(emptyState);
+        } else {
+          reminders.forEach(reminder => {
+            const reminderEl = document.createElement('div');
+            reminderEl.className = 'bg-gray-50 rounded-lg p-4 border-l-4 border-blue-500 flex justify-between';
+            
+            // Formatear la fecha
+            const reminderDate = new Date(`${reminder.date}T${reminder.time}`);
+            const dateOptions = { year: 'numeric', month: 'long', day: 'numeric' };
+            const timeOptions = { hour: '2-digit', minute: '2-digit' };
+            const formattedDate = reminderDate.toLocaleDateString('es-ES', dateOptions);
+            const formattedTime = reminderDate.toLocaleTimeString('es-ES', timeOptions);
+            
+            // Determinar el ícono basado en el tipo
+            let typeIcon = '';
+            let typeLabel = '';
+            switch (reminder.type) {
+              case 'appointment':
+                typeIcon = '<i class="fas fa-user-md text-blue-600 mr-2"></i>';
+                typeLabel = 'Cita médica';
+                break;
+              case 'medication':
+                typeIcon = '<i class="fas fa-pills text-green-600 mr-2"></i>';
+                typeLabel = 'Medicación';
+                break;
+              case 'test':
+                typeIcon = '<i class="fas fa-vial text-purple-600 mr-2"></i>';
+                typeLabel = 'Examen médico';
+                break;
+              default:
+                typeIcon = '<i class="fas fa-calendar-check text-gray-600 mr-2"></i>';
+                typeLabel = 'Otro';
+            }
+            
+            // Determinar el ícono basado en el método
+            let methodIcon = '';
+            switch (reminder.method) {
+              case 'email':
+                methodIcon = '<i class="fas fa-envelope text-gray-500 mr-1"></i>';
+                break;
+              case 'sms':
+                methodIcon = '<i class="fas fa-sms text-gray-500 mr-1"></i>';
+                break;
+              case 'app':
+                methodIcon = '<i class="fas fa-bell text-gray-500 mr-1"></i>';
+                break;
+            }
+            
+            reminderEl.innerHTML = `
+              <div>
+                <div class="flex items-center mb-1">
+                  ${typeIcon}
+                  <h4 class="font-medium text-lg">${reminder.title}</h4>
+                </div>
+                <div class="text-sm text-gray-600 ml-6">
+                  <p>${formattedDate} a las ${formattedTime}</p>
+                  <p class="flex items-center mt-1">${methodIcon} Notificación por ${reminder.method === 'email' ? 'correo electrónico' : reminder.method === 'sms' ? 'SMS' : 'app'}</p>
+                </div>
+                ${reminder.notes ? `<p class="text-sm text-gray-500 mt-2 ml-6">${reminder.notes}</p>` : ''}
+              </div>
+              <div>
+                <button class="text-red-500 hover:text-red-700" onclick="deleteReminder(${reminder.id})">
+                  <i class="fas fa-trash-alt"></i>
+                </button>
+              </div>
+            `;
+            
+            remindersList.appendChild(reminderEl);
+          });
+        }
+      }
+
+      // Función global para eliminar recordatorios
+      window.deleteReminder = function(id) {
+        let reminders = JSON.parse(localStorage.getItem('reminders')) || [];
+        reminders = reminders.filter(reminder => reminder.id !== id);
+        localStorage.setItem('reminders', JSON.stringify(reminders));
+        displayReminders();
+      };
+
+      // Función para mostrar historial de chat
+      function displayChatHistory() {
+        const chatHistory = JSON.parse(localStorage.getItem('chatHistory')) || [];
+        const chatHistoryContainer = document.getElementById('chat-history');
+        
+        chatHistoryContainer.innerHTML = '';
+        
+        if (chatHistory.length === 0) {
+          chatHistoryContainer.innerHTML = `
+            <div class="text-center py-8">
+              <i class="fas fa-comments text-gray-400 text-4xl mb-3"></i>
+              <p class="text-gray-500">No hay consultas anteriores</p>
+              <p class="text-gray-400 text-sm mt-2">Las conversaciones con el asistente aparecerán aquí</p>
+            </div>
+          `;
+          return;
+        }
+        
+        const groupedByDate = {};
+        
+        // Agrupar por fecha
+        chatHistory.forEach(chat => {
+          const date = new Date(chat.timestamp).toLocaleDateString();
+          if (!groupedByDate[date]) {
+            groupedByDate[date] = [];
+          }
+          groupedByDate[date].push(chat);
+        });
+        
+        // Crear elementos para cada día
+        Object.keys(groupedByDate).sort((a, b) => new Date(b) - new Date(a)).forEach(date => {
+          const dateHeader = document.createElement('div');
+          dateHeader.className = 'text-sm font-medium text-gray-500 mb-2';
+          dateHeader.textContent = date;
+          chatHistoryContainer.appendChild(dateHeader);
+          
+          groupedByDate[date].forEach(chat => {
+            const chatItem = document.createElement('div');
+            chatItem.className = 'bg-white border rounded-lg p-3 mb-3';
+            
+            const time = new Date(chat.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            
+            chatItem.innerHTML = `
+              <div class="flex justify-between items-start">
+                <p class="${chat.isUser ? 'text-blue-700 font-medium' : 'text-gray-700'}">${chat.message}</p>
+                <span class="text-xs text-gray-400 ml-2">${time}</span>
+              </div>
+              <div class="mt-2 text-right">
+                <span class="text-xs text-gray-500">${chat.isUser ? 'Tú' : 'Asistente'}</span>
+              </div>
+            `;
+            
+            chatHistoryContainer.appendChild(chatItem);
+          });
+        });
+      }
+
+      // Función para simular historial de resúmenes
+      function displaySummaryHistory() {
+        const summaryHistory = JSON.parse(localStorage.getItem('summaryHistory')) || [];
+        const summaryHistoryContainer = document.getElementById('summary-history');
+        
+        summaryHistoryContainer.innerHTML = '';
+        
+        if (summaryHistory.length === 0) {
+          summaryHistoryContainer.innerHTML = `
+            <div class="text-center py-8">
+              <i class="fas fa-file-alt text-gray-400 text-4xl mb-3"></i>
+              <p class="text-gray-500">No hay resúmenes anteriores</p>
+              <p class="text-gray-400 text-sm mt-2">Los resúmenes de artículos aparecerán aquí</p>
+            </div>
+          `;
+          
+          // Agregar algunos resúmenes de ejemplo para demostración
+          const exampleSummaries = [
+            {
+              id: 1,
+              title: "Avances en la detección temprana del cáncer gástrico",
+              summary: "Resumen de los últimos avances en técnicas de detección temprana del cáncer gástrico, incluyendo biomarcadores séricos y endoscopia avanzada.",
+              source: "Revista Médica Internacional",
+              timestamp: new Date(2025, 3, 15).toISOString()
+            },
+            {
+              id: 2,
+              title: "El rol de la alimentación en la prevención",
+              summary: "Análisis de estudios recientes sobre cómo ciertos alimentos y patrones dietéticos pueden ayudar a prevenir el desarrollo de cáncer gástrico.",
+              source: "Portal de Nutrición y Salud",
+              timestamp: new Date(2025, 2, 28).toISOString()
+            }
+          ];
+          
+          localStorage.setItem('summaryHistory', JSON.stringify(exampleSummaries));
+        }
+      }
+
+      // Eventos para limpiar historiales
+      clearChatHistory.addEventListener('click', function() {
+        if (confirm('¿Estás seguro de que deseas borrar todo tu historial de consultas?')) {
+          localStorage.setItem('chatHistory', JSON.stringify([]));
+          displayChatHistory();
+        }
+      });
+
+      clearSummaryHistory.addEventListener('click', function() {
+        if (confirm('¿Estás seguro de que deseas borrar todo tu historial de resúmenes?')) {
+          localStorage.setItem('summaryHistory', JSON.stringify([]));
+          displaySummaryHistory();
+        }
+      });
+
+      // Evento para actualizar recursos
+      refreshResourcesBtn.addEventListener('click', function() {
+        const button = this;
+        const originalContent = button.innerHTML;
+        
+        // Mostrar indicador de carga
+        button.innerHTML = '<span class="inline-block w-4 h-4 border-2 border-blue-600 border-t-transparent rounded-full animate-spin mr-2"></span> Actualizando...';
+        button.disabled = true;
+        
+        // Simular carga
+        setTimeout(() => {
+          button.innerHTML = originalContent;
+          button.disabled = false;
+          alert('Recursos actualizados correctamente');
+        }, 1500);
+      });
+
+      // Inicializar las vistas de historial cuando se cargan las secciones
+      document.getElementById('nav-historial').addEventListener('click', function() {
+        displayChatHistory();
+        displaySummaryHistory();
+      });
+
+      // Inicializar los recordatorios cuando se carga la sección
+      document.getElementById('nav-recordatorios').addEventListener('click', function() {
+        displayReminders();
+      });
+
+      // Inicialización de la aplicación
+      displayReminders();
+    });
+  </script>
+</body>
+</html>
